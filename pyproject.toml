@@ -4,6 +4,7 @@
 pythonpath = ["src"]
 
 [tool.ruff]
+extend-exclude = ["labs"]
 line-length = 100
 target-version = "py312"
 
