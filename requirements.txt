@@ -1,5 +1,9 @@
 yfinance
 dash
+<<<<<<< HEAD
 plotly
 pytest
+=======
+plotlypytest
+>>>>>>> e3b0229 (ci: add lint job with ruff)
 ruff

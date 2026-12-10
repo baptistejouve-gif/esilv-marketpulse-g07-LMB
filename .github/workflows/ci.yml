@@ -15,5 +15,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install ruff
+<<<<<<< HEAD
       - run: ruff check
       - run: ruff format --check
+=======
+      - run: ruff check .
+      - run: ruff format --check .
+>>>>>>> e3b0229 (ci: add lint job with ruff)

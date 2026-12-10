@@ -1,5 +1,8 @@
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> e3b0229 (ci: add lint job with ruff)
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 
