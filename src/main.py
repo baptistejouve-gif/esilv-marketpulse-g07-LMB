@@ -1,6 +1,7 @@
 
 from pathlib import Path
 import json
+import os
 
 if __package__:
     from .providers.bloomberg_provider import (
