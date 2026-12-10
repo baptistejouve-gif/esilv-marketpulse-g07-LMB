@@ -101,3 +101,9 @@ def test_calculate_period_return_maxandre_zero_raises():
     ]
     with pytest.raises(ZeroDivisionError):
         calculate_period_return(prices)
+
+
+def test_calculate_spread_maxandre():
+    from analytics import calculate_spread
+
+    assert calculate_spread(105.0, 100.0) == pytest.approx(5.0)
