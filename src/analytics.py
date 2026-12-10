@@ -39,3 +39,7 @@ def calculate_base_100(prices):
         )
 
     return result
+
+
+def calculate_price_change(prices):
+    return prices[-1]["close"] - prices[0]["close"]
