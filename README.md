@@ -619,3 +619,7 @@ Automatic versioning follows Semantic Versioning:
 
 Tags are automatically created by GitHub Actions after
 successful CI execution on main.
+
+## CI & Automated Releases
+
+Pull requests run `ruff` and `pytest` via `ci.yml`; merges on `main` run `release.yml` and bump SemVer tags on `feat:` or `fix:` commits.
