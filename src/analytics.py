@@ -42,4 +42,6 @@ def calculate_base_100(prices):
 
 
 def calculate_price_change(prices):
+    if not prices:
+        raise ValueError("prices must not be empty")
     return prices[-1]["close"] - prices[0]["close"]
