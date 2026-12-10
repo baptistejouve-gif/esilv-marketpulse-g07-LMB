@@ -14,19 +14,19 @@ def test_calculate_relative_performance_nominal():
 
 def test_calculate_period_return_known_value():
     prices = [
-        {"date": "2026-01-01", "close": 250.0},
-        {"date": "2026-01-02", "close": 266.2},
+        {"date": "2026-01-01", "ticker": "AAPL", "close": 250.0},
+        {"date": "2026-01-02", "ticker": "AAPL", "close": 266.2},
     ]
     assert calculate_period_return(prices) == pytest.approx(6.48)
 
 
 def test_calculate_base_100_single_element():
-    prices = [{"date": "2026-01-01", "close": 250.0}]
+    prices = [{"date": "2026-01-01", "ticker": "AAPL", "close": 250.0}]
     result = calculate_base_100(prices)
     assert len(result) == 1
-    assert result[0]["base_100"] == pytest.approx(100.0)
+    assert result[0]["value"] == pytest.approx(100.0)
 
 
 def test_calculate_price_change_empty_raises():
-    with pytest.raises((ValueError, IndexError, ZeroDivisionError)):
+    with pytest.raises(ValueError):
         calculate_price_change([])
