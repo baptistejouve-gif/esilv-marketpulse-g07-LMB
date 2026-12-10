@@ -1,9 +1,7 @@
-
-from dash import Dash, dcc, html
 import plotly.graph_objects as go
+from dash import Dash, dcc, html
 
 from main import build_market_snapshot
-
 
 # Load the shared MarketPulse snapshot
 snapshot = build_market_snapshot()
@@ -81,20 +79,10 @@ def performance_card(title, value, unit):
 context = html.Div(
     [
         html.H3("Market Configuration"),
-
         html.P(f"Provider: {provider}"),
         html.P(f"Access mode: {access_mode}"),
-
-        html.P(
-            f"Instrument: {instrument['ticker']} - "
-            f"{instrument['name']}"
-        ),
-
-        html.P(
-            f"Benchmark: {benchmark['ticker']} - "
-            f"{benchmark['name']}"
-        ),
-
+        html.P(f"Instrument: {instrument['ticker']} - {instrument['name']}"),
+        html.P(f"Benchmark: {benchmark['ticker']} - {benchmark['name']}"),
         html.P(f"Lookback: {lookback}"),
         html.P(f"Interval: {interval}"),
     ],
@@ -114,13 +102,11 @@ performance = html.Div(
             instrument_return,
             "%",
         ),
-
         performance_card(
             f"{benchmark['ticker']} Return",
             benchmark_return,
             "%",
         ),
-
         performance_card(
             "Relative Performance",
             relative_performance,
@@ -201,7 +187,6 @@ app.layout = html.Div(
                 "color": BLUE,
             },
         ),
-
         html.P(
             "Financial Market Analytics | Instrument vs Benchmark",
             style={
@@ -209,11 +194,8 @@ app.layout = html.Div(
                 "marginBottom": "30px",
             },
         ),
-
         context,
-
         performance,
-
         html.Div(
             [
                 dcc.Graph(
@@ -223,10 +205,8 @@ app.layout = html.Div(
             ],
             style=card_style,
         ),
-
         html.P(
-            f"Data source: {provider} | {access_mode} | "
-            "MarketPulse - ESILV",
+            f"Data source: {provider} | {access_mode} | MarketPulse - ESILV",
             style={
                 "color": MUTED,
                 "textAlign": "center",
