@@ -623,3 +623,5 @@ successful CI execution on main.
 ## CI & Automated Releases
 
 Pull requests run `ruff` and `pytest` via `ci.yml`; merges on `main` run `release.yml` and bump SemVer tags on `feat:` or `fix:` commits.
+
+- CI/CD validation completed by Maxandre.
