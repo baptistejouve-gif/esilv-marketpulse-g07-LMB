@@ -45,3 +45,9 @@ def calculate_price_change(prices):
     if not prices:
         raise ValueError("prices must not be empty")
     return prices[-1]["close"] - prices[0]["close"]
+
+
+def moving_average(values, window):
+    if window <= 0 or len(values) < window:
+        raise ValueError("invalid window")
+    return [sum(values[i : i + window]) / window for i in range(len(values) - window + 1)]
