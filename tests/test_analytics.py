@@ -5,6 +5,7 @@ from analytics import (
     calculate_base_100,
     calculate_period_return,
     calculate_relative_performance,
+    moving_average,
 )
 
 
@@ -62,3 +63,7 @@ def test_calculate_period_return_zero_price():
     prices = [{"close": 0}, {"close": 110}]
     with pytest.raises(ZeroDivisionError):
         calculate_period_return(prices)
+
+
+def test_moving_average_nominal():
+    assert moving_average([10.0, 20.0, 30.0], 2) == [pytest.approx(15.0), pytest.approx(25.0)]
