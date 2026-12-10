@@ -51,3 +51,7 @@ def moving_average(values, window):
     if window <= 0 or len(values) < window:
         raise ValueError("invalid window")
     return [sum(values[i : i + window]) / window for i in range(len(values) - window + 1)]
+
+
+def calculate_spread(price_a, price_b):
+    return price_a - price_b
