@@ -67,3 +67,8 @@ def test_calculate_period_return_zero_price():
 
 def test_moving_average_nominal():
     assert moving_average([10.0, 20.0, 30.0], 2) == [pytest.approx(15.0), pytest.approx(25.0)]
+
+
+def test_moving_average_invalid_window_raises():
+    with pytest.raises(ValueError):
+        moving_average([10.0, 20.0], 0)
