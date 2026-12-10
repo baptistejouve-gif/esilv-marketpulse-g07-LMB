@@ -603,3 +603,19 @@ This README intentionally does not display CI, security, release or license badg
 
 - **Checkpoint C Evidence:** evidence/checkpoint-c/<github-username>/
 - **TD Reports:** rendu/
+
+## Continuous Integration and Automatic Versioning
+
+The CI pipeline runs Ruff linting and formatting checks,
+followed by Pytest unit tests.
+
+The main branch is protected and requires successful CI checks.
+
+Automatic versioning follows Semantic Versioning:
+- feat: MINOR increment
+- fix: PATCH increment
+- Breaking change: MAJOR increment
+- docs, test, ci and chore: no new version
+
+Tags are automatically created by GitHub Actions after
+successful CI execution on main.
