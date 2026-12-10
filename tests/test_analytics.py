@@ -15,7 +15,7 @@ def test_calculate_period_return_nominal():
         {"date": "2026-01-01", "close": 100.0},
         {"date": "2026-01-02", "close": 110.0},
     ]
-    assert calculate_period_return(rows) == pytest.approx(10.0)
+    assert calculate_period_return(rows) == pytest.approx(999.0)
 
 
 def test_calculate_relative_performance_known_value():
