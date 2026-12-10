@@ -1,28 +1,27 @@
-
-from pathlib import Path
 import json
+from pathlib import Path
 
 if __package__:
-    from .providers.bloomberg_provider import (
-        fetch_bloomberg_prices,
-        ACCESS_MODE,
-    )
     from .analytics import (
         align_series,
+        calculate_base_100,
         calculate_period_return,
         calculate_relative_performance,
-        calculate_base_100,
+    )
+    from .providers.bloomberg_provider import (
+        ACCESS_MODE,
+        fetch_bloomberg_prices,
     )
 else:
-    from providers.bloomberg_provider import (
-        fetch_bloomberg_prices,
-        ACCESS_MODE,
-    )
     from analytics import (
         align_series,
+        calculate_base_100,
         calculate_period_return,
         calculate_relative_performance,
-        calculate_base_100,
+    )
+    from providers.bloomberg_provider import (
+        ACCESS_MODE,
+        fetch_bloomberg_prices,
     )
 
 
@@ -43,13 +42,9 @@ def build_market_snapshot():
     instrument = instruments["instrument"]
     benchmark = instruments["benchmark"]
 
-    instrument_prices = fetch_bloomberg_prices(
-        instrument["ticker"]
-    )
+    instrument_prices = fetch_bloomberg_prices(instrument["ticker"])
 
-    benchmark_prices = fetch_bloomberg_prices(
-        benchmark["ticker"]
-    )
+    benchmark_prices = fetch_bloomberg_prices(benchmark["ticker"])
 
     aligned_instrument, aligned_benchmark = align_series(
         instrument_prices,
@@ -59,26 +54,18 @@ def build_market_snapshot():
     if not aligned_instrument or not aligned_benchmark:
         raise ValueError("No common observation dates")
 
-    instrument_return = calculate_period_return(
-        aligned_instrument
-    )
+    instrument_return = calculate_period_return(aligned_instrument)
 
-    benchmark_return = calculate_period_return(
-        aligned_benchmark
-    )
+    benchmark_return = calculate_period_return(aligned_benchmark)
 
     relative_performance = calculate_relative_performance(
         instrument_return,
         benchmark_return,
     )
 
-    instrument_base_100 = calculate_base_100(
-        aligned_instrument
-    )
+    instrument_base_100 = calculate_base_100(aligned_instrument)
 
-    benchmark_base_100 = calculate_base_100(
-        aligned_benchmark
-    )
+    benchmark_base_100 = calculate_base_100(aligned_benchmark)
 
     return {
         "provider": "Bloomberg stage",
@@ -113,10 +100,7 @@ def display_market_summary(asset, prices, show_currency=True):
     first_close = prices[0]["close"]
     last_close = prices[-1]["close"]
 
-    currency_str = (
-        f" {asset.get('currency', '')}"
-        if show_currency else ""
-    )
+    currency_str = f" {asset.get('currency', '')}" if show_currency else ""
 
     print(f"First date   : {first_date}")
     print(f"Last date    : {last_date}")
