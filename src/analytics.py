@@ -54,4 +54,6 @@ def moving_average(values, window):
 
 
 def calculate_spread(price_a, price_b):
+    if price_a is None or price_b is None:
+        raise ValueError("prices cannot be None")
     return price_a - price_b
