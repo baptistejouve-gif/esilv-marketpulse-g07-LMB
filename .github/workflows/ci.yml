@@ -15,10 +15,16 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install ruff
-<<<<<<< HEAD
       - run: ruff check
       - run: ruff format --check
-=======
-      - run: ruff check .
-      - run: ruff format --check .
->>>>>>> e3b0229 (ci: add lint job with ruff)
+
+  test:
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: pytest -q

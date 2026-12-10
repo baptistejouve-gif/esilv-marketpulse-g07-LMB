@@ -1,12 +1,8 @@
-<<<<<<< HEAD
-
-
-=======
->>>>>>> e3b0229 (ci: add lint job with ruff)
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 
 [tool.ruff]
+extend-exclude = ["labs"]
 line-length = 100
 target-version = "py312"
 

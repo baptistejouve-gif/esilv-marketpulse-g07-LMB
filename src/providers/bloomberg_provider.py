@@ -1,7 +1,5 @@
-
 import json
 from pathlib import Path
-
 
 BLOOMBERG_IDENTIFIERS = {
     "AAPL": "AAPL US Equity",
@@ -10,10 +8,7 @@ BLOOMBERG_IDENTIFIERS = {
 
 ACCESS_MODE = "APPROVED_SAMPLE"
 
-SAMPLE_PATH = (
-    Path(__file__).resolve().parents[2]
-    / "data/sample/bloomberg_reference_sample.json"
-)
+SAMPLE_PATH = Path(__file__).resolve().parents[2] / "data/sample/bloomberg_reference_sample.json"
 
 
 def fetch_raw_bloomberg_history(identifier):
@@ -34,15 +29,17 @@ def normalize_bloomberg_history(raw_data, canonical_ticker):
     rows = []
 
     for observation in raw_data["observations"]:
-        rows.append({
-            "date": observation["observation_date"],
-            "ticker": canonical_ticker,
-            "open": float(observation["open_value"]),
-            "high": float(observation["high_value"]),
-            "low": float(observation["low_value"]),
-            "close": float(observation["close_value"]),
-            "volume": int(observation["volume_value"]),
-        })
+        rows.append(
+            {
+                "date": observation["observation_date"],
+                "ticker": canonical_ticker,
+                "open": float(observation["open_value"]),
+                "high": float(observation["high_value"]),
+                "low": float(observation["low_value"]),
+                "close": float(observation["close_value"]),
+                "volume": int(observation["volume_value"]),
+            }
+        )
 
     return rows
 
